@@ -2,7 +2,7 @@ const rawMax = import.meta.env.VITE_SCORE_MAX as string | undefined;
 
 export const config = {
   /** Backend base URL, set via VITE_API_URL in .env */
-  apiUrl: ((import.meta.env.VITE_API_URL as string | undefined) || "http://127.0.0.1:8000").replace(/\/+$/, ""),
+  apiUrl: ((import.meta.env.VITE_API_URL as string | undefined) || "https://mindcare-ks94.onrender.com").replace(/\/+$/, ""),
   predictPath: "/predict",
   timeoutMs: 20000,
   /** Upper bound used ONLY to draw the gauge. null = auto-detect (<=10 -> 10, else 100). */

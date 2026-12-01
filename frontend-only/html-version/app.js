@@ -6,7 +6,7 @@
   "use strict";
 
   const CFG = Object.assign(
-    { API_URL: "http://127.0.0.1:8000", PREDICT_PATH: "/predict", REQUEST_TIMEOUT_MS: 20000, SCORE_MAX: null, HIGHER_IS_BETTER: true },
+    { API_URL: "https://mindtrack-ai-t6wu.onrender.com", PREDICT_PATH: "/predict", REQUEST_TIMEOUT_MS: 20000, SCORE_MAX: null, HIGHER_IS_BETTER: true },
     window.MINDTRACK_CONFIG || {}
   );
 

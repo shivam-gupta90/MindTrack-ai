@@ -1,7 +1,7 @@
 // MindTrack AI — runtime configuration.
 // Change API_URL if your FastAPI server runs somewhere else (e.g. a deployed URL).
 window.MINDTRACK_CONFIG = {
-  API_URL: "https://mindtrack-ai-t6wu.onrender.com",
+  API_URL: "https://mindcare-ai-gnt0.onrender.com",
   PREDICT_PATH: "/predict",
   REQUEST_TIMEOUT_MS: 20000,
 

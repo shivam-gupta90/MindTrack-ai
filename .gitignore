@@ -16,3 +16,8 @@ __pycache__/
 
 # OS files
 .DS_Store
+
+# Node / Frontend build
+node_modules/
+dist/
+*.tsbuildinfo

@@ -3,7 +3,7 @@
 window.MINDTRACK_CONFIG = {
   API_URL: "https://mindcare-ai-gnt0.onrender.com",
   PREDICT_PATH: "/predict",
-  REQUEST_TIMEOUT_MS: 20000,
+  REQUEST_TIMEOUT_MS: 60000,
 
   // Upper bound of the score your model returns, used ONLY to draw the gauge.
   // The displayed number is always the raw value returned by the API.

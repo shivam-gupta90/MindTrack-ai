@@ -20,6 +20,11 @@ const client = axios.create({
 
 interface ValidationDetail { loc?: (string | number)[]; msg?: string }
 
+/** Fire-and-forget ping to wake a sleeping Render free-tier backend while the user fills the form. */
+export function warmupBackend(): void {
+  fetch(`${config.apiUrl}/`, { method: "GET", mode: "cors" }).catch(() => {});
+}
+
 /** POST /predict. Returns the model score exactly as the backend sent it. */
 export async function predictScore(payload: AssessmentPayload): Promise<number> {
   try {

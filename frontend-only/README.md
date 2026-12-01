@@ -17,4 +17,17 @@ CORS in FastAPI (if not already set):
     from fastapi.middleware.cors import CORSMiddleware
     app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
+## Deploying on Render (Static Site)
+
+- **Option 1 — React app (`frontend-only/react-app`)**
+  - Root Directory: `frontend-only/react-app`
+  - Build Command: `npm install && npm run build`
+  - Publish Directory: `dist`
+  - Environment Variable: `VITE_API_URL=https://mindcare-ai-gnt0.onrender.com`
+
+- **Option 2 — Plain HTML/JS (`frontend-only/html-version`, zero build step)**
+  - Root Directory: `frontend-only/html-version`
+  - Build Command: *(leave blank)*
+  - Publish Directory: `.`
+
 Score gauge assumes 0-100, higher = better. Adjust SCORE_MAX in config.js / VITE_SCORE_MAX in .env if your model differs.

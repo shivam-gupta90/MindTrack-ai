@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MindTrack AI — Student Mental Health Checker</title>
+  <meta name="description" content="Understand your digital habits and improve your well-being with MindTrack AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%232b6b52'/%3E%3Cpath d='M9 22c0-7 5-11 14-11 0 8-4 12-11 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Icon sprite (Lucide-style, inline so the page works offline) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/><path d="M5 12.859a10 10 0 0 1 5.17-2.69"/><path d="M19 12.859a10 10 0 0 0-2.007-1.523"/><path d="M2 8.82a15 15 0 0 1 4.177-2.643"/><path d="M22 8.82a15 15 0 0 0-11.288-3.764"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect width="12" height="8" x="6" y="14"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#/" class="logo" data-nav="home" aria-label="MindTrack AI home">
+      <span class="logo-mark"><svg class="icon"><use href="#i-sprout"/></svg></span>
+      <span>MindTrack <b>AI</b></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a href="#/" data-nav="home" data-scroll="features">Features</a>
+      <a href="#/" data-nav="home" data-scroll="how">How it works</a>
+      <a href="#/" data-nav="home" data-scroll="privacy">Privacy</a>
+      <a href="#/results" data-nav="results" id="navResults">Results</a>
+      <a href="#/assess" data-nav="assess" class="btn btn-primary">Start assessment</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================== LANDING ============================== -->
+<section id="view-home" class="view" data-view="home">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">For students, by design</span>
+        <h1>Understand Your Digital Habits. <em>Improve Your Well-being.</em></h1>
+        <p class="lead">MindTrack AI looks at how you use social media, sleep, study and move, then offers a gentle, data-informed picture of your well-being along with practical ideas to feel better balanced.</p>
+        <div class="hero-cta">
+          <a href="#/assess" data-nav="assess" class="btn btn-primary btn-lg">Check My Mental Well-being <svg class="icon arrow"><use href="#i-arrow-right"/></svg></a>
+          <a href="#/" data-nav="home" data-scroll="how" class="btn btn-secondary btn-lg">How It Works</a>
+        </div>
+        <p class="hero-note"><svg class="icon icon-sm"><use href="#i-lock"/></svg> Takes about 3 minutes. No sign-up, no account.</p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 480" fill="none" xmlns="http://www.w3.org/2000/svg" style="font-family: var(--font-ui)">
+          <path d="M80 250C60 140 160 40 275 55s190 75 175 215-95 170-205 165S100 360 80 250Z" fill="#dceee2"/>
+          <circle cx="420" cy="92" r="58" fill="#dde9f3"/>
+          <circle cx="62" cy="402" r="34" fill="#fbf4e6"/>
+          <!-- leaves -->
+          <g fill="#74b895" opacity=".85"><ellipse cx="92" cy="130" rx="9" ry="22" transform="rotate(-35 92 130)"/><ellipse cx="116" cy="108" rx="8" ry="19" transform="rotate(15 116 108)"/><ellipse cx="456" cy="388" rx="9" ry="22" transform="rotate(35 456 388)"/><ellipse cx="478" cy="360" rx="7" ry="16" transform="rotate(-10 478 360)"/></g>
+          <!-- phone -->
+          <rect x="178" y="58" width="176" height="344" rx="34" fill="#fff" stroke="#cfd6cc"/>
+          <rect x="190" y="70" width="152" height="320" rx="26" fill="#f6f5ef"/>
+          <rect x="239" y="82" width="54" height="10" rx="5" fill="#e3e7df"/>
+          <circle cx="266" cy="170" r="46" stroke="#dceee2" stroke-width="12"/>
+          <circle cx="266" cy="170" r="46" stroke="#4e9c77" stroke-width="12" stroke-linecap="round" stroke-dasharray="204 290" transform="rotate(-90 266 170)"/>
+          <g transform="translate(250 154) scale(1.33)" stroke="#2b6b52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></g>
+          <g>
+            <rect x="204" y="244" width="124" height="38" rx="12" fill="#fff"/><circle cx="224" cy="263" r="8" fill="#a9c8e0"/><rect x="240" y="256" width="60" height="6" rx="3" fill="#dde9f3"/><rect x="240" y="267" width="40" height="6" rx="3" fill="#e3e7df"/>
+            <rect x="204" y="292" width="124" height="38" rx="12" fill="#fff"/><circle cx="224" cy="311" r="8" fill="#bfe0cb"/><rect x="240" y="304" width="52" height="6" rx="3" fill="#dceee2"/><rect x="240" y="315" width="68" height="6" rx="3" fill="#e3e7df"/>
+            <rect x="204" y="340" width="124" height="34" rx="17" fill="#2b6b52"/><rect x="240" y="354" width="52" height="6" rx="3" fill="#bfe0cb"/>
+          </g>
+          <!-- floating cards -->
+          <g>
+            <rect x="28" y="236" width="150" height="62" rx="16" fill="#fff" stroke="#e3e7df"/>
+            <rect x="42" y="250" width="34" height="34" rx="10" fill="#dde9f3"/>
+            <g transform="translate(50 258) scale(.75)" stroke="#365f83" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></g>
+            <text x="88" y="264" font-size="14" font-weight="600" fill="#1b2a26">Rest</text><text x="88" y="282" font-size="12" fill="#62736d">Sleep rhythm</text>
+          </g>
+          <g>
+            <rect x="338" y="148" width="152" height="62" rx="16" fill="#fff" stroke="#e3e7df"/>
+            <rect x="352" y="162" width="34" height="34" rx="10" fill="#dceee2"/>
+            <g transform="translate(360 170) scale(.75)" stroke="#2b6b52" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></g>
+            <text x="398" y="176" font-size="14" font-weight="600" fill="#1b2a26">Focus</text><text x="398" y="194" font-size="12" fill="#62736d">Study balance</text>
+          </g>
+          <g>
+            <rect x="330" y="322" width="156" height="62" rx="16" fill="#fff" stroke="#e3e7df"/>
+            <rect x="344" y="336" width="34" height="34" rx="10" fill="#fbf4e6"/>
+            <g transform="translate(352 344) scale(.75)" stroke="#8a5a12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></g>
+            <text x="390" y="358" font-size="14" font-weight="600" fill="#1b2a26">Movement</text><text x="390" y="376" font-size="12" fill="#62736d">Daily activity</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <section class="section container" id="features">
+    <div class="section-head reveal">
+      <span class="eyebrow">What you'll get</span>
+      <h2>A calmer look at the habits shaping your days</h2>
+      <p>Not another dashboard full of noise. Just the handful of habits that research and our model both point to, explained in plain language.</p>
+    </div>
+    <div class="features">
+      <article class="card feature reveal"><div class="chip-icon blue"><svg class="icon"><use href="#i-phone"/></svg></div><h3>Social media patterns</h3><p>See how your platform, purpose and daily screen time stack up against the rest of your day.</p></article>
+      <article class="card feature reveal"><div class="chip-icon"><svg class="icon"><use href="#i-bed"/></svg></div><h3>Sleep &amp; study balance</h3><p>A visual breakdown of your 24 hours, so trade-offs between sleep, study and scrolling are easy to spot.</p></article>
+      <article class="card feature reveal"><div class="chip-icon amber"><svg class="icon"><use href="#i-activity"/></svg></div><h3>Lifestyle insights</h3><p>Movement, stress and unlock habits translated into short, specific observations.</p></article>
+      <article class="card feature wide reveal"><div class="chip-icon"><svg class="icon"><use href="#i-sparkles"/></svg></div><h3>A model-generated well-being score</h3><p>Your answers are sent to a trained machine learning model that returns a score. It's a conversation starter about your habits, not a verdict about you.</p></article>
+      <article class="card feature wide reveal"><div class="chip-icon blue"><svg class="icon"><use href="#i-clipboard"/></svg></div><h3>Practical next steps</h3><p>Small, realistic suggestions tailored to what you actually entered, not generic wellness advice.</p></article>
+    </div>
+  </section>
+
+  <section class="section how" id="how">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Three short steps, about three minutes</h2>
+        <p>Answer a few questions, let the model do the math, and read your personalised summary.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="step-num">01</div><h3>Tell us about you</h3><p>Basic details, your most-used platform and how you spend a typical day.</p></div>
+        <div class="step reveal"><div class="step-num">02</div><h3>The model reads your habits</h3><p>Your answers are sent to the prediction service, which returns a well-being score.</p></div>
+        <div class="step reveal"><div class="step-num">03</div><h3>Review and reflect</h3><p>Explore your score, a breakdown of your day, and a short list of suggestions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" id="privacy">
+    <div class="section-head reveal">
+      <span class="eyebrow">Privacy &amp; disclaimer</span>
+      <h2>Your answers, handled with care</h2>
+    </div>
+    <div class="privacy-grid">
+      <div class="card notice reveal"><div class="chip-icon"><svg class="icon"><use href="#i-shield"/></svg></div><div><h3>Private by default</h3><p>No account is needed. Your answers are sent only to the prediction service to compute a score, and this website does not store them on any server.</p></div></div>
+      <div class="card notice disclaimer reveal"><div class="chip-icon amber"><svg class="icon"><use href="#i-info"/></svg></div><div><h3>Not a medical tool</h3><p>MindTrack AI is an educational project. The score is a statistical estimate and is not a diagnosis or clinical assessment. If you're struggling, please talk to a counsellor, doctor or someone you trust.</p></div></div>
+    </div>
+    <div class="cta-band reveal" style="margin-top:32px">
+      <div><h2>Ready for a quick check-in?</h2><p>Three short steps. Your habits, your pace.</p></div>
+      <a href="#/assess" data-nav="assess" class="btn btn-primary btn-lg">Check My Mental Well-being <svg class="icon arrow"><use href="#i-arrow-right"/></svg></a>
+    </div>
+  </section>
+</section>
+
+<!-- ============================== ASSESSMENT ============================== -->
+<section id="view-assess" class="view page" data-view="assess" hidden>
+  <div class="narrow">
+    <div class="page-head">
+      <h1>Well-being assessment</h1>
+      <p>Answer honestly; there are no right or wrong answers. Nothing leaves your browser except the request to the prediction service.</p>
+    </div>
+
+    <div class="card wizard" id="wizard">
+      <div class="progress" id="progress">
+        <div class="progress-steps">
+          <div class="p-step" data-pstep="1"><span class="p-dot">1</span><span class="p-label">About you<small>Personal info</small></span></div>
+          <div class="p-step" data-pstep="2"><span class="p-dot">2</span><span class="p-label">Social media<small>Your habits</small></span></div>
+          <div class="p-step" data-pstep="3"><span class="p-dot">3</span><span class="p-label">Lifestyle<small>Sleep, study, stress</small></span></div>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" aria-label="Assessment progress"><i id="barFill"></i></div>
+      </div>
+
+      <form id="form" novalidate autocomplete="off">
+        <div class="form-body">
+
+          <!-- Step 1 -->
+          <div class="panel" data-step="1">
+            <h2 class="panel-title">About you</h2>
+            <p class="panel-sub">A few basics so the model can compare you with similar students.</p>
+            <div class="grid-2">
+              <div class="field" data-field="Age">
+                <label for="Age">Age</label>
+                <input class="input" id="Age" name="Age" type="number" inputmode="numeric" min="13" max="60" step="1" placeholder="e.g. 21" />
+                <p class="hint">Between 13 and 60.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <div class="field" data-field="Gender">
+                <label for="Gender">Gender</label>
+                <select class="select" id="Gender" name="Gender">
+                  <option value="">Select…</option><option>Male</option><option>Female</option>
+                </select>
+                <p class="hint">The model was trained on these two categories.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <div class="field" data-field="Country">
+                <label for="Country">Country</label>
+                <input class="input" id="Country" name="Country" type="text" list="countries" placeholder="Start typing…" autocomplete="off" />
+                <datalist id="countries"></datalist>
+                <p class="hint">Where you currently study.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <div class="field" data-field="Academic_Level">
+                <label for="Academic_Level">Academic level</label>
+                <select class="select" id="Academic_Level" name="Academic_Level">
+                  <option value="">Select…</option><option>High School</option><option>Undergraduate</option><option>Graduate</option>
+                </select>
+                <p class="hint">Your current stage of study.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="panel" data-step="2" hidden>
+            <h2 class="panel-title">Social media habits</h2>
+            <p class="panel-sub">Think about a typical day over the last few weeks.</p>
+            <div class="grid-2">
+              <div class="field" data-field="Most_Used_Platform">
+                <label for="Most_Used_Platform">Most used platform</label>
+                <select class="select" id="Most_Used_Platform" name="Most_Used_Platform">
+                  <option value="">Select…</option>
+                  <option>Instagram</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option><option>Facebook</option><option>Snapchat</option><option>Twitter</option><option>LinkedIn</option><option>WeChat</option><option>LINE</option><option>KakaoTalk</option><option>VKontakte</option>
+                </select>
+                <p class="hint">The app you open most often.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <div class="field" data-field="Purpose_Of_Use">
+                <label for="Purpose_Of_Use">Main purpose of use</label>
+                <select class="select" id="Purpose_Of_Use" name="Purpose_Of_Use">
+                  <option value="">Select…</option><option>Entertainment</option><option>Education</option><option>Networking</option><option>News</option>
+                </select>
+                <p class="hint">Why you mostly use it.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <div class="field full" data-field="Avg_Daily_Usage_Hours" data-slider data-min="0" data-max="16" data-hard-max="24" data-step="0.5" data-default="3" data-unit="hrs">
+                <label for="Avg_Daily_Usage_Hours">Average daily usage <span class="sr-only">in hours</span></label>
+                <div class="slider-wrap">
+                  <div><input type="range" class="range" aria-label="Average daily usage slider" /><div class="range-ends"><span>0 h</span><span>16 h</span></div></div>
+                  <div class="num-box"><input class="input" id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" type="number" inputmode="decimal" /><span>hrs</span></div>
+                </div>
+                <p class="hint">Total hours per day across all social media apps. Your phone's screen-time report is a good guide.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <div class="field full" data-field="Daily_Unlocks" data-slider data-min="0" data-max="200" data-hard-max="500" data-step="1" data-default="40" data-unit="×">
+                <label for="Daily_Unlocks">Daily phone unlocks</label>
+                <div class="slider-wrap">
+                  <div><input type="range" class="range" aria-label="Daily unlocks slider" /><div class="range-ends"><span>0</span><span>200</span></div></div>
+                  <div class="num-box"><input class="input" id="Daily_Unlocks" name="Daily_Unlocks" type="number" inputmode="numeric" /><span>×</span></div>
+                </div>
+                <p class="hint">How many times you pick up and unlock your phone in a day.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="panel" data-step="3" hidden>
+            <h2 class="panel-title">Lifestyle</h2>
+            <p class="panel-sub">Sleep, study, movement and how stressed you've been feeling.</p>
+            <div class="grid-2">
+              <div class="field full" data-field="Study_Hours" data-slider data-min="0" data-max="16" data-step="0.5" data-default="4" data-unit="hrs">
+                <label for="Study_Hours">Study hours per day</label>
+                <div class="slider-wrap">
+                  <div><input type="range" class="range" aria-label="Study hours slider" /><div class="range-ends"><span>0 h</span><span>16 h</span></div></div>
+                  <div class="num-box"><input class="input" id="Study_Hours" name="Study_Hours" type="number" inputmode="decimal" /><span>hrs</span></div>
+                </div>
+                <p class="hint">Classes, homework and self-study on a typical day.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <div class="field full" data-field="Physical_Activity_Hours" data-slider data-min="0" data-max="6" data-step="0.5" data-default="1" data-unit="hrs">
+                <label for="Physical_Activity_Hours">Physical activity per day</label>
+                <div class="slider-wrap">
+                  <div><input type="range" class="range" aria-label="Physical activity slider" /><div class="range-ends"><span>0 h</span><span>6 h</span></div></div>
+                  <div class="num-box"><input class="input" id="Physical_Activity_Hours" name="Physical_Activity_Hours" type="number" inputmode="decimal" /><span>hrs</span></div>
+                </div>
+                <p class="hint">Exercise, sports, walking, anything that gets you moving.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <div class="field full" data-field="Sleep_Hours_Per_Night" data-slider data-min="2" data-max="12" data-step="0.5" data-default="7" data-unit="hrs">
+                <label for="Sleep_Hours_Per_Night">Sleep per night</label>
+                <div class="slider-wrap">
+                  <div><input type="range" class="range" aria-label="Sleep hours slider" /><div class="range-ends"><span>2 h</span><span>12 h</span></div></div>
+                  <div class="num-box"><input class="input" id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" type="number" inputmode="decimal" /><span>hrs</span></div>
+                </div>
+                <p class="hint">Average hours of actual sleep, not time in bed.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+              <div class="field full" data-field="Stress_Level" role="radiogroup" aria-labelledby="stress-label">
+                <span class="label" id="stress-label">Current stress level</span>
+                <div class="segmented">
+                  <label class="seg"><input type="radio" name="Stress_Level" value="Low" /><span>Low<small>Mostly calm</small></span></label>
+                  <label class="seg"><input type="radio" name="Stress_Level" value="Medium" /><span>Medium<small>Manageable</small></span></label>
+                  <label class="seg"><input type="radio" name="Stress_Level" value="High" /><span>High<small>Often tense</small></span></label>
+                  <label class="seg"><input type="radio" name="Stress_Level" value="Very High" /><span>Very High<small>Overwhelmed</small></span></label>
+                </div>
+                <p class="hint">Choose what best describes the past few weeks.</p>
+                <p class="error"><svg class="icon icon-sm"><use href="#i-alert"/></svg><span></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-error-banner" id="formBanner" role="alert" hidden><svg class="icon"><use href="#i-alert"/></svg><span></span></div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-ghost" id="btnPrev"><svg class="icon icon-sm"><use href="#i-arrow-left"/></svg> Back</button>
+          <div class="right">
+            <button type="button" class="btn btn-primary" id="btnNext">Next <svg class="icon icon-sm arrow"><use href="#i-arrow-right"/></svg></button>
+            <button type="submit" class="btn btn-primary" id="btnSubmit" hidden>Submit assessment <svg class="icon icon-sm"><use href="#i-sparkles"/></svg></button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Loading -->
+      <div class="loading" id="loading" role="status" aria-live="polite" hidden>
+        <div class="loader"><i></i><i></i><i></i><b><svg class="icon icon-lg"><use href="#i-sprout"/></svg></b></div>
+        <h2>Analysing your habits…</h2>
+        <p>Sending your answers to the prediction model. This usually takes a moment.</p>
+      </div>
+
+      <!-- Error -->
+      <div class="state-card error" id="errorState" role="alert" hidden>
+        <div class="state-icon" id="errorIcon"><svg class="icon icon-lg"><use href="#i-wifi-off"/></svg></div>
+        <h2 id="errorTitle">Couldn't reach the prediction service</h2>
+        <p id="errorMsg"></p>
+        <ol class="help-list" id="errorHelp" hidden>
+          <li>Start the backend: <span class="code">uvicorn main:app --reload</span></li>
+          <li>Check it's running at <span class="code" id="errorUrl"></span></li>
+          <li>Make sure CORS is enabled in your FastAPI app.</li>
+        </ol>
+        <div class="state-actions">
+          <button class="btn btn-primary" id="btnRetry"><svg class="icon icon-sm"><use href="#i-refresh"/></svg> Try again</button>
+          <button class="btn btn-secondary" id="btnEdit">Edit my answers</button>
+        </div>
+      </div>
+    </div>
+    <p class="privacy-line"><svg class="icon icon-sm"><use href="#i-lock"/></svg> Your answers are used only to compute your score and aren't stored by this site.</p>
+  </div>
+</section>
+
+<!-- ============================== RESULTS ============================== -->
+<section id="view-results" class="view page" data-view="results" hidden>
+  <div class="container" id="resultsRoot"></div>
+</section>
+
+</main>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#/" class="logo" data-nav="home"><span class="logo-mark"><svg class="icon"><use href="#i-sprout"/></svg></span><span>MindTrack <b>AI</b></span></a>
+        <p class="small" style="margin-top:14px;max-width:340px">A student well-being project that turns everyday habits into gentle, practical insight.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#/" data-nav="home" data-scroll="features">Features</a></li>
+          <li><a href="#/" data-nav="home" data-scroll="how">How it works</a></li>
+          <li><a href="#/assess" data-nav="assess">Start assessment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Need support?</h4>
+        <ul>
+          <li><a href="https://findahelpline.com" target="_blank" rel="noopener">Find a helpline (worldwide)</a></li>
+          <li><a href="https://www.who.int/health-topics/mental-health" target="_blank" rel="noopener">WHO mental health resources</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> MindTrack AI. Educational use only, not medical advice.</span>
+      <span>Built with care for students.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
